@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StegoShield Dual System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body data-active-tab="{{ active_tab }}">
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Cybersecurity Image Intelligence</p>
+        <h1>Dual System for Secure Data Embedding and Hidden Data Detection</h1>
+        <p class="hero-text">
+          A full-cycle image security workspace for steganography, extraction, steganalysis, and forensic reporting.
+        </p>
+      </div>
+      <div class="hero-panel">
+        <div class="stat-card">
+          <span class="stat-label">Modules</span>
+          <strong>Embedding, Extraction, Detection, Reporting</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Use Cases</span>
+          <strong>Cyber awareness, secure communication, forensic review</strong>
+        </div>
+      </div>
+    </header>
+
+    {% if error_message %}
+    <section class="feedback error">
+      <strong>Request could not be completed.</strong>
+      <p>{{ error_message }}</p>
+    </section>
+    {% endif %}
+
+    <nav class="tab-bar" aria-label="Operations">
+      <button class="tab-button" data-tab-target="embed">Hide Data</button>
+      <button class="tab-button" data-tab-target="extract">Extract Data</button>
+      <button class="tab-button" data-tab-target="analyze">Analyze Image</button>
+    </nav>
+
+    <main class="content-grid">
+      <section class="tab-panel" data-tab-panel="embed">
+        <div class="panel-header">
+          <h2>Secure Embedding</h2>
+          <p>Hide a protected message inside an image with password-based verification.</p>
+        </div>
+        <form class="tool-card" action="/embed" method="post" enctype="multipart/form-data">
+          <label>
+            <span>Carrier Image</span>
+            <input type="file" name="embed_image" accept=".png,.jpg,.jpeg,.bmp" required>
+          </label>
+          <label>
+            <span>Secret Message</span>
+            <textarea name="message" rows="6" placeholder="Enter the confidential text to embed" required></textarea>
+          </label>
+          <label>
+            <span>Password</span>
+            <input type="password" name="password" placeholder="Enter a strong password" required>
+          </label>
+          <button class="primary-button" type="submit">Generate Stego Image</button>
+        </form>
+
+        {% if embed_result %}
+        <div class="result-card">
+          <div class="result-copy">
+            <p class="result-tag">Embedding Result</p>
+            <h3>{{ embed_result.status }}</h3>
+            <p>Source: {{ embed_result.source_name }}</p>
+            <p>Capacity: {{ embed_result.capacity }} bytes</p>
+            <p>Embedded Payload: {{ embed_result.embedded_bytes }} bytes</p>
+            <p>Message Length: {{ embed_result.message_characters }} characters</p>
+            <a class="secondary-button" href="/download/{{ embed_result.download_path }}">Download Stego Image</a>
+          </div>
+          <div class="result-preview">
+            <img src="{{ embed_result.preview_uri }}" alt="Stego preview">
+          </div>
+        </div>
+        {% endif %}
+      </section>
+
+      <section class="tab-panel" data-tab-panel="extract">
+        <div class="panel-header">
+          <h2>Hidden Message Extraction</h2>
+          <p>Recover embedded content from a stego image after password verification.</p>
+        </div>
+        <form class="tool-card" action="/extract" method="post" enctype="multipart/form-data">
+          <label>
+            <span>Stego Image</span>
+            <input type="file" name="extract_image" accept=".png,.jpg,.jpeg,.bmp" required>
+          </label>
+          <label>
+            <span>Password</span>
+            <input type="password" name="extract_password" placeholder="Enter the embedding password" required>
+          </label>
+          <button class="primary-button" type="submit">Recover Hidden Message</button>
+        </form>
+
+        {% if extract_result %}
+        <div class="result-card">
+          <div class="result-copy">
+            <p class="result-tag">Extraction Result</p>
+            <h3>{{ extract_result.status }}</h3>
+            <p>Source: {{ extract_result.source_name }}</p>
+            <p>Recovered Bytes: {{ extract_result.recovered_bytes }}</p>
+            <div class="message-box">{{ extract_result.message }}</div>
+          </div>
+          <div class="result-preview">
+            <img src="{{ extract_result.preview_uri }}" alt="Uploaded stego image preview">
+          </div>
+        </div>
+        {% endif %}
+      </section>
+
+      <section class="tab-panel" data-tab-panel="analyze">
+        <div class="panel-header">
+          <h2>Steganalysis and Risk Explanation</h2>
+          <p>Inspect an image for covert-data indicators and generate forensic evidence.</p>
+        </div>
+        <form class="tool-card" action="/analyze" method="post" enctype="multipart/form-data">
+          <label>
+            <span>Target Image</span>
+            <input type="file" name="analyze_image" accept=".png,.jpg,.jpeg,.bmp" required>
+          </label>
+          <button class="primary-button" type="submit">Run Steganalysis</button>
+        </form>
+
+        {% if analysis_result %}
+        <div class="analysis-layout">
+          <div class="risk-card risk-{{ analysis_result.risk_level|lower }}">
+            <p class="result-tag">Risk Assessment</p>
+            <h3>{{ analysis_result.risk_level }}</h3>
+            <p>Hidden Data Probability: {{ analysis_result.hidden_data_probability }}%</p>
+            <img src="{{ analysis_result.preview_uri }}" alt="Analyzed image preview">
+          </div>
+
+          <div class="metric-card">
+            <h3>Metrics</h3>
+            <div class="metric-grid">
+              {% for key, value in analysis_result.metrics.items() %}
+              <div class="metric-item">
+                <span>{{ key.replace('_', ' ') }}</span>
+                <strong>{{ value }}</strong>
+              </div>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+
+        <div class="result-card stacked">
+          <div class="result-copy">
+            <p class="result-tag">Interpretation</p>
+            <h3>Why the image received this score</h3>
+            <ul class="reason-list">
+              {% for reason in analysis_result.reasons %}
+              <li>{{ reason }}</li>
+              {% endfor %}
+            </ul>
+            <p>Analysis Log: {{ analysis_result.log_path }}</p>
+            <p>Report File: {{ analysis_result.report_path }}</p>
+            {% if analysis_result.suspicious_archive %}
+            <p>Suspicious Archive: {{ analysis_result.suspicious_archive }}</p>
+            {% endif %}
+          </div>
+          <div class="report-box">
+            <pre>{{ analysis_result.report }}</pre>
+          </div>
+        </div>
+        {% endif %}
+      </section>
+    </main>
+
+    <section class="awareness-strip">
+      <h2>Awareness Note</h2>
+      <p>
+        Hidden data inside images is a known cybercrime technique used for covert communication, malware coordination,
+        and data exfiltration. This project demonstrates both secure use and defensive detection.
+      </p>
+    </section>
+  </div>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

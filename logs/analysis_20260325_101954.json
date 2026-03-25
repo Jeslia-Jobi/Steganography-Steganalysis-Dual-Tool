@@ -1,0 +1,18 @@
+{
+  "explanation": "Risk Level: HIGH\nHidden Data Probability: 97.34%\nReasons:\n- A structured LSB payload header used by this system was detected.\n- Color-channel LSB behaviour is unusually uniform.",
+  "hidden_data_probability": 97.34,
+  "image": "C:\\Honours Project\\steg_project\\images\\stego_demo.png",
+  "metrics": {
+    "adjacent_difference": 0.000413,
+    "channel_imbalance": 3.8e-05,
+    "chi_square": 785160.515198,
+    "entropy": 1.590103,
+    "lsb_ratio": 0.000404,
+    "structured_header_detected": true
+  },
+  "reasons": [
+    "A structured LSB payload header used by this system was detected.",
+    "Color-channel LSB behaviour is unusually uniform."
+  ],
+  "risk_level": "HIGH"
+}

@@ -1,0 +1,16 @@
+{
+  "explanation": "Risk Level: LOW\nHidden Data Probability: 28.91%\nReasons:\n- Color-channel LSB behaviour is unusually uniform.",
+  "hidden_data_probability": 28.91,
+  "image": "C:\\Honours Project\\steg_project\\images\\input.png",
+  "metrics": {
+    "adjacent_difference": 0.0,
+    "channel_imbalance": 0.0,
+    "chi_square": 786432.0,
+    "entropy": 1.584963,
+    "lsb_ratio": 0.0
+  },
+  "reasons": [
+    "Color-channel LSB behaviour is unusually uniform."
+  ],
+  "risk_level": "LOW"
+}
