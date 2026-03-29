@@ -36,23 +36,17 @@ body {
 }
 
 .hero {
-  display: grid;
-  grid-template-columns: 1.4fr 0.9fr;
-  gap: 20px;
-  padding: 28px;
+  display: block;
+  padding: 24px 28px;
   border: 1px solid var(--line);
   border-radius: 32px;
   background: linear-gradient(145deg, rgba(255, 253, 248, 0.92), rgba(247, 238, 227, 0.8));
   box-shadow: var(--shadow);
 }
 
-.eyebrow {
-  margin: 0 0 10px;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  font-size: 0.76rem;
-  color: var(--accent-deep);
-  font-weight: 800;
+.hero-copy {
+  display: grid;
+  gap: 16px;
 }
 
 .hero h1,
@@ -66,21 +60,27 @@ body {
 
 .hero h1 {
   margin: 0;
-  font-size: clamp(2.2rem, 4vw, 4.2rem);
-  line-height: 1;
-  max-width: 11ch;
+  font-size: clamp(2rem, 3.3vw, 3.5rem);
+  line-height: 1.05;
+  max-width: none;
+}
+
+.hero h1 span {
+  display: block;
 }
 
 .hero-text {
-  max-width: 58ch;
+  margin: 0;
+  max-width: 64ch;
   color: var(--muted);
-  font-size: 1rem;
-  line-height: 1.7;
+  font-size: 0.98rem;
+  line-height: 1.6;
 }
 
 .hero-panel {
   display: grid;
-  gap: 14px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
 }
 
 .stat-card,
@@ -97,7 +97,14 @@ body {
 }
 
 .stat-card {
-  padding: 22px;
+  padding: 18px 20px;
+  min-height: 0;
+}
+
+.stat-card strong {
+  display: block;
+  font-size: 1rem;
+  line-height: 1.45;
 }
 
 .stat-label,
@@ -349,9 +356,16 @@ textarea:focus {
 }
 
 @media (max-width: 960px) {
-  .hero,
   .result-card,
   .analysis-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+    text-wrap: balance;
+  }
+
+  .hero-panel {
     grid-template-columns: 1fr;
   }
 
@@ -368,6 +382,11 @@ textarea:focus {
 
   .hero {
     padding: 20px;
+  }
+
+  .hero h1 {
+    font-size: clamp(1.8rem, 8vw, 3rem);
+    max-width: none;
   }
 
   .tab-bar {

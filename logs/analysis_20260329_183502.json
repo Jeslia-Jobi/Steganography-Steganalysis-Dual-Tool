@@ -1,0 +1,15 @@
+{
+  "explanation": "Risk Level: LOW\nHidden Data Probability: 18.24%\nReasons:\n- Image statistics mostly match natural-image behaviour.",
+  "hidden_data_probability": 18.24,
+  "image": "C:\\Honours Project\\steg_project\\web_uploads\\analyze_ER.png",
+  "metrics": {
+    "chi_square": 3108431.443709,
+    "entropy": 1.450727,
+    "lsb_ratio": 0.073787,
+    "structured_header_detected": false
+  },
+  "reasons": [
+    "Image statistics mostly match natural-image behaviour."
+  ],
+  "risk_level": "LOW"
+}

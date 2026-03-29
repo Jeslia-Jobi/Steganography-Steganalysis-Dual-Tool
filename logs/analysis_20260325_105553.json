@@ -1,0 +1,15 @@
+{
+  "explanation": "Risk Level: HIGH\nHidden Data Probability: 95.26%\nReasons:\n- A structured LSB payload header used by this system was detected.",
+  "hidden_data_probability": 95.26,
+  "image": "C:\\Honours Project\\steg_project\\web_uploads\\analyze_stego_demo.png",
+  "metrics": {
+    "chi_square": 785160.515198,
+    "entropy": 1.590103,
+    "lsb_ratio": 0.000404,
+    "structured_header_detected": true
+  },
+  "reasons": [
+    "A structured LSB payload header used by this system was detected."
+  ],
+  "risk_level": "HIGH"
+}

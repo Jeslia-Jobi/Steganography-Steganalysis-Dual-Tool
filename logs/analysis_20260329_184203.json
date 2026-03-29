@@ -1,0 +1,17 @@
+{
+  "explanation": "Risk Level: HIGH\nHidden Data Probability: 99.63%\nReasons:\n- A structured LSB payload header used by this system was detected.\n- LSB distribution is unusually close to perfectly random.\n- High entropy indicates altered or highly randomized pixel patterns.",
+  "hidden_data_probability": 99.63,
+  "image": "C:\\Honours Project\\steg_project\\web_uploads\\analyze_stego_embed_input3.png",
+  "metrics": {
+    "chi_square": 423.084808,
+    "entropy": 7.804489,
+    "lsb_ratio": 0.495154,
+    "structured_header_detected": true
+  },
+  "reasons": [
+    "A structured LSB payload header used by this system was detected.",
+    "LSB distribution is unusually close to perfectly random.",
+    "High entropy indicates altered or highly randomized pixel patterns."
+  ],
+  "risk_level": "HIGH"
+}

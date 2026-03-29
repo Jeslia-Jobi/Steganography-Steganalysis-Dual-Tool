@@ -13,20 +13,19 @@
   <div class="page-shell">
     <header class="hero">
       <div class="hero-copy">
-        <p class="eyebrow">Cybersecurity Image Intelligence</p>
-        <h1>Dual System for Secure Data Embedding and Hidden Data Detection</h1>
-        <p class="hero-text">
-          A full-cycle image security workspace for steganography, extraction, steganalysis, and forensic reporting.
-        </p>
-      </div>
-      <div class="hero-panel">
-        <div class="stat-card">
-          <span class="stat-label">Modules</span>
-          <strong>Embedding, Extraction, Detection, Reporting</strong>
-        </div>
-        <div class="stat-card">
-          <span class="stat-label">Use Cases</span>
-          <strong>Cyber awareness, secure communication, forensic review</strong>
+        <h1>
+          <span>Dual System for Secure Data Embedding</span>
+          <span>and Hidden Data Detection</span>
+        </h1>
+        <div class="hero-panel">
+          <div class="stat-card">
+            <span class="stat-label">Modules</span>
+            <strong>Embedding, Extraction, Detection, Reporting</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Use Cases</span>
+            <strong>Cyber awareness, secure communication, forensic review</strong>
+          </div>
         </div>
       </div>
     </header>
@@ -149,26 +148,6 @@
               </div>
               {% endfor %}
             </div>
-          </div>
-        </div>
-
-        <div class="result-card stacked">
-          <div class="result-copy">
-            <p class="result-tag">Interpretation</p>
-            <h3>Why the image received this score</h3>
-            <ul class="reason-list">
-              {% for reason in analysis_result.reasons %}
-              <li>{{ reason }}</li>
-              {% endfor %}
-            </ul>
-            <p>Analysis Log: {{ analysis_result.log_path }}</p>
-            <p>Report File: {{ analysis_result.report_path }}</p>
-            {% if analysis_result.suspicious_archive %}
-            <p>Suspicious Archive: {{ analysis_result.suspicious_archive }}</p>
-            {% endif %}
-          </div>
-          <div class="report-box">
-            <pre>{{ analysis_result.report }}</pre>
           </div>
         </div>
         {% endif %}

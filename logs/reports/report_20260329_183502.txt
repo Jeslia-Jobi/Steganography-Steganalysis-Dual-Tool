@@ -1,0 +1,17 @@
+Dual System for Secure Data Embedding and Hidden Data Detection in Digital Images
+
+Image: C:\Honours Project\steg_project\web_uploads\analyze_ER.png
+Risk Level: LOW
+Hidden Data Probability: 18.24%
+
+Metrics:
+- LSB Ratio: 0.073787
+- Entropy: 1.450727
+- Chi-square: 3108431.443709
+- Structured Header Detected: False
+
+Reasons:
+- Image statistics mostly match natural-image behaviour.
+
+Awareness Note:
+Hidden data inside images is a known cybercrime technique used for covert communication and data exfiltration.

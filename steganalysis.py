@@ -31,23 +31,6 @@ def chi_square_lsb(image: np.ndarray) -> float:
     return float(score)
 
 
-def adjacent_pixel_difference(image: np.ndarray) -> float:
-    if image.ndim == 3:
-        diff_x = np.abs(np.diff(image.astype(np.int16), axis=1))
-        diff_y = np.abs(np.diff(image.astype(np.int16), axis=0))
-        return float((np.mean(diff_x) + np.mean(diff_y)) / 2)
-    diff_x = np.abs(np.diff(image.astype(np.int16), axis=1))
-    diff_y = np.abs(np.diff(image.astype(np.int16), axis=0))
-    return float((np.mean(diff_x) + np.mean(diff_y)) / 2)
-
-
-def channel_lsb_imbalance(image: np.ndarray) -> float:
-    if image.ndim != 3 or image.shape[2] < 3:
-        return 0.0
-    ratios = [float(np.mean(image[:, :, channel] & 1)) for channel in range(image.shape[2])]
-    return float(max(ratios) - min(ratios))
-
-
 def _sigmoid(value: float) -> float:
     return 1.0 / (1.0 + math.exp(-value))
 
@@ -66,8 +49,6 @@ def analyze_image(image: np.ndarray, image_path: str | None = None) -> dict:
         "lsb_ratio": round(lsb_ratio(image), 6),
         "entropy": round(shannon_entropy(image), 6),
         "chi_square": round(chi_square_lsb(image), 6),
-        "adjacent_difference": round(adjacent_pixel_difference(image), 6),
-        "channel_imbalance": round(channel_lsb_imbalance(image), 6),
         "structured_header_detected": structured_header_detected(image),
     }
 
@@ -93,14 +74,6 @@ def analyze_image(image: np.ndarray, image_path: str | None = None) -> dict:
     if metrics["chi_square"] < 140:
         suspicion_score += 1.2
         reasons.append("Chi-square pairing suggests even and odd pixel values are overly balanced.")
-
-    if metrics["channel_imbalance"] < 0.01:
-        suspicion_score += 0.6
-        reasons.append("Color-channel LSB behaviour is unusually uniform.")
-
-    if metrics["adjacent_difference"] > 45:
-        suspicion_score += 0.4
-        reasons.append("Neighbouring pixel differences are elevated.")
 
     probability = round(_sigmoid(suspicion_score - 1.5) * 100, 2)
     if probability >= 80:
@@ -142,8 +115,6 @@ def generate_report(result: dict) -> str:
         f"- LSB Ratio: {metrics['lsb_ratio']}",
         f"- Entropy: {metrics['entropy']}",
         f"- Chi-square: {metrics['chi_square']}",
-        f"- Adjacent Pixel Difference: {metrics['adjacent_difference']}",
-        f"- Channel LSB Imbalance: {metrics['channel_imbalance']}",
         f"- Structured Header Detected: {metrics['structured_header_detected']}",
         "",
         "Reasons:",

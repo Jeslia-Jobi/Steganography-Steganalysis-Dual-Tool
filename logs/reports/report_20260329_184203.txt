@@ -1,0 +1,19 @@
+Dual System for Secure Data Embedding and Hidden Data Detection in Digital Images
+
+Image: C:\Honours Project\steg_project\web_uploads\analyze_stego_embed_input3.png
+Risk Level: HIGH
+Hidden Data Probability: 99.63%
+
+Metrics:
+- LSB Ratio: 0.495154
+- Entropy: 7.804489
+- Chi-square: 423.084808
+- Structured Header Detected: True
+
+Reasons:
+- A structured LSB payload header used by this system was detected.
+- LSB distribution is unusually close to perfectly random.
+- High entropy indicates altered or highly randomized pixel patterns.
+
+Awareness Note:
+Hidden data inside images is a known cybercrime technique used for covert communication and data exfiltration.
